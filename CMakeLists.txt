@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.20)
+project(TiberiumW_DeFlawless LANGUAGES CXX)
+
+add_library(TiberiumW_DeFlawless SHARED ../KaneDeFlawless/src/KaneDeFlawless.cpp)
+target_compile_features(TiberiumW_DeFlawless PRIVATE cxx_std_17)
+target_compile_definitions(TiberiumW_DeFlawless PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX DF_TIBERIUM)
+if (MINGW)
+    target_compile_options(TiberiumW_DeFlawless PRIVATE -m32)
+    target_link_options(TiberiumW_DeFlawless PRIVATE -m32)
+endif()
+set_target_properties(TiberiumW_DeFlawless PROPERTIES PREFIX "" SUFFIX ".asi")
